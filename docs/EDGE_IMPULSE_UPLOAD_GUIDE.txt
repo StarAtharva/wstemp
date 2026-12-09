@@ -1,0 +1,128 @@
+========================================
+EDGE IMPULSE - UPLOAD WAV FILES GUIDE
+========================================
+
+✅ CONVERSION COMPLETE!
+All 331 MP3 files converted to WAV format.
+
+📁 WAV FILES LOCATION:
+/home/bhd/Projects/scraper/help_dataset_wav/
+
+========================================
+STEP-BY-STEP UPLOAD INSTRUCTIONS
+========================================
+
+1. GO TO EDGE IMPULSE
+   → Open browser: https://studio.edgeimpulse.com
+   → Login or create account
+   → Click "Create new project"
+   → Name: "WeSafe-KWS"
+   → Project type: Developer
+
+2. UPLOAD YOUR WAV FILES
+   → Click "Data acquisition" (left sidebar)
+   → Click "Upload data" button
+   → Click "Choose files"
+   → Navigate to: /home/bhd/Projects/scraper/help_dataset_wav/
+   → Select ALL 331 .wav files (Ctrl+A)
+   → Label: "help"
+   → Category: Leave as "Automatically split between training and testing"
+   → Click "Begin upload"
+   → Wait 2-3 minutes for upload
+
+3. CREATE IMPULSE
+   → Click "Impulse design" → "Create impulse"
+   → Time series data:
+     - Window size: 2500 ms (matches your audio length)
+     - Window increase: 500 ms
+     - Frequency: 16000 Hz
+   → Add processing block: "Audio (MFCC)"
+   → Add learning block: "Classification (Keras)"
+   → Click "Save Impulse"
+
+4. GENERATE FEATURES
+   → Click "MFCC" (left sidebar)
+   → Click "Generate features"
+   → Wait 2-3 minutes
+
+5. TRAIN MODEL
+   → Click "Classifier" (left sidebar)
+   → Training settings:
+     - Number of training cycles: 50
+     - Learning rate: 0.0005
+     - Validation set size: 20%
+   → Click "Start training"
+   → Wait 5-10 minutes
+   → Check accuracy (should be >85%)
+
+6. DEPLOY AS ARDUINO LIBRARY
+   → Click "Deployment" (left sidebar)
+   → Search for "Arduino library"
+   → Select "Arduino library"
+   → Optimization: "Quantized (int8)"
+   → Click "Build"
+   → Download the ZIP file (e.g., wesafe-kws-arduino-1.0.0.zip)
+
+7. ADD TO ARDUINO IDE
+   → Open Arduino IDE
+   → Sketch → Include Library → Add .ZIP Library
+   → Select the downloaded ZIP file
+   → Wait for installation
+
+8. UPDATE ESP32 CODE
+   → Open: wesafe_esp32_firmware/wesafe_esp32_firmware.ino
+   → Find line 32-33
+   → Change:
+     #include <WeSafe_KWS_inferencing.h>  // Use YOUR project name!
+     #define USE_EDGE_IMPULSE 1
+   → Save file
+
+9. UPLOAD TO ESP32
+   → Tools → Board: XIAO_ESP32S3
+   → Tools → PSRAM: OPI PSRAM
+   → Tools → Partition Scheme: Huge APP (3MB)
+   → Click Upload
+   → Wait for upload to complete
+
+10. TEST
+    → Open Serial Monitor (115200 baud)
+    → Say "help" near the microphone
+    → Should see: "HELP DETECTED! Confidence: 0.XX"
+
+========================================
+TROUBLESHOOTING
+========================================
+
+❌ "Upload failed" on Edge Impulse
+   → Check internet connection
+   → Try uploading in smaller batches (100 files at a time)
+
+❌ "Low accuracy (<70%)"
+   → Normal for first training
+   → System will still work with 70%+ accuracy
+   → Can improve later with more diverse samples
+
+❌ "Compilation error" in Arduino
+   → Check library name matches include statement
+   → Verify PSRAM is enabled
+   → Check Partition Scheme is "Huge APP"
+
+❌ "No detection" when saying "help"
+   → Check Serial Monitor shows "Edge Impulse KWS enabled"
+   → Speak louder and clearer
+   → Try lowering threshold from 0.7 to 0.5 (line 365 in code)
+
+========================================
+NEXT STEPS AFTER TRAINING
+========================================
+
+1. Test button-only mode first (works without model)
+2. Add voice detection after model trained
+3. Test full emergency workflow
+4. Deploy Google Drive script
+5. Full end-to-end test!
+
+========================================
+
+Questions? Check EDGE_IMPULSE_SETUP.md for details.
+

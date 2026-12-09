@@ -1,0 +1,37 @@
+========================================
+WESAFE - HOW TO TEST
+========================================
+
+BUTTON LOCATION:
+- BOOT button on XIAO ESP32S3 (GPIO0)
+- This is the physical button on the board
+- Press it to trigger emergency
+
+PIN CLARIFICATION:
+- D2 = GPIO3 (NOT the button!)
+- BOOT button = GPIO0 ✓ (this is what triggers emergency)
+
+TESTING STEPS:
+1. Upload ESP32 firmware (PSRAM must be enabled!)
+2. Install Android app: adb install wesafe/app/build/outputs/apk/debug/app-debug.apk
+3. Open app, grant permissions, add emergency contact
+4. Open Serial Monitor (115200 baud)
+5. Wait for BLE connection (you'll see "CLIENT CONNECTED" in serial)
+6. Press BOOT button on ESP32 (the physical button)
+7. Check serial monitor for panic messages
+8. Check SMS received on your phone
+
+SERIAL MONITOR OUTPUT:
+- BLE connection/disconnection clearly marked
+- Button press shows: "[BUTTON] *** EMERGENCY BUTTON PRESSED (BOOT BUTTON / GPIO0) ***"
+- Panic mode shows big box with "PANIC MODE ACTIVATED"
+- Photo captures logged: "[CAMERA] Saved rolling photo..."
+- Photo uploads logged: "[UPLOAD] ✓ Photo uploaded..."
+
+TROUBLESHOOTING:
+- If app shows "Searching" but notification says "Connected": This is UI bug, ignore it - connection works!
+- If no BLE connection: Check Bluetooth is ON, restart app
+- If button doesn't work: Make sure you're pressing the BOOT button (GPIO0)
+- If no photos: Check SD card inserted and formatted FAT32
+
+========================================

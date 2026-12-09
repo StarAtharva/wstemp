@@ -1,0 +1,58 @@
+========================================
+BUTTON TEST - TROUBLESHOOTING
+========================================
+
+UPDATED FIRMWARE WITH DEBUG:
+- Button state printed every 5 seconds
+- Shows if button is HIGH or LOW
+- Confirms GPIO3 is being read
+
+WHAT TO CHECK IN SERIAL MONITOR:
+
+1. At startup, you should see:
+   [GPIO] Button pin (GPIO3 / D2) configured with pull-up
+   [GPIO] Initial button state: HIGH (not pressed)
+   [GPIO] Short D2 to GND to trigger emergency
+
+2. Every 5 seconds, you should see:
+   [DEBUG] Button state: HIGH (not pressed) (GPIO3)
+
+3. When you short D2 to GND:
+   [DEBUG] Button state: LOW (PRESSED!) (GPIO3)
+   [BUTTON] *** EMERGENCY BUTTON PRESSED (D2 / GPIO3) ***
+
+TESTING STEPS:
+
+1. Upload the updated firmware
+2. Open Serial Monitor (115200 baud)
+3. Watch for the debug messages every 5 seconds
+4. Use a wire to connect D2 pin to GND pin
+5. Check if button state changes to LOW
+
+POSSIBLE ISSUES:
+
+Issue: Button state always shows HIGH even when connected
+Solution: 
+- Check you're connecting the correct pins
+- D2 is the 3rd pin from top on the left side
+- GND is available on both sides
+- Make sure wire has good contact
+
+Issue: Button state always shows LOW
+Solution:
+- GPIO3 might be damaged or shorted
+- Try a different GPIO pin (change BUTTON_PIN to 4 for D3)
+
+Issue: No debug messages appear
+Solution:
+- Check Serial Monitor is set to 115200 baud
+- Check USB cable is connected
+- Press reset button on ESP32
+
+ALTERNATIVE TEST:
+If D2 doesn't work, try D3 (GPIO4):
+- Change line 38 in firmware: #define BUTTON_PIN 4
+- Re-upload firmware
+- Test with D3 pin instead
+
+========================================

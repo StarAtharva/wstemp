@@ -1,0 +1,88 @@
+=== WeSafe Quick Start ===
+
+STEP 1: TRAIN MODEL (15 minutes)
+--------------------------------
+1. Go to edgeimpulse.com → New Project "WeSafe-KWS"
+2. Upload your 300 "help" audio files
+3. Label all as "help"
+4. Create Impulse:
+   - Audio (MFCC) → Classification
+   - Window: 1000ms
+5. Generate Features
+6. Train (50 epochs)
+7. Deploy → Arduino Library → Download ZIP
+
+STEP 2: ADD MODEL TO ESP32 (2 minutes)
+---------------------------------------
+1. Arduino IDE → Sketch → Include Library → Add .ZIP
+2. Open: wesafe_esp32_firmware/wesafe_esp32_firmware.ino
+3. Line 30: Change to YOUR project name:
+   #include <YourProjectName_inferencing.h>
+4. Line 31: Change to:
+   #define USE_EDGE_IMPULSE 1
+5. Upload to ESP32
+
+STEP 3: INSTALL ANDROID APP (1 minute)
+---------------------------------------
+cd wesafe
+./gradlew assembleDebug
+adb install app/build/outputs/apk/debug/app-debug.apk
+
+STEP 4: TEST
+------------
+1. Open WeSafe app
+2. Grant ALL permissions
+3. Add emergency contact
+4. Service should auto-start (notification shows)
+5. Power ESP32
+6. Say "help" OR press button
+7. Check SMS received!
+
+=== ANDROID APP IMPROVEMENTS ===
+
+✅ FIXED: Notification cannot be dismissed (persistent)
+✅ FIXED: Added "Stop Service" button in notification
+✅ FIXED: Added Start/Stop button in app UI
+✅ FIXED: Service status indicator
+✅ FIXED: Android 13 WiFi permission (NEARBY_WIFI_DEVICES)
+
+=== ESP32 IMPROVEMENTS ===
+
+✅ FIXED: Audio noise reduction (DC offset filter + gain)
+✅ FIXED: Edge Impulse integration ready
+✅ FIXED: Works with button-only mode (no model needed)
+✅ FIXED: Easy toggle: USE_EDGE_IMPULSE 0/1
+
+=== TESTING WITHOUT VOICE MODEL ===
+
+The system works perfectly with JUST the button!
+- Upload ESP32 code as-is (USE_EDGE_IMPULSE = 0)
+- Press GPIO13 button
+- Emergency triggers
+- Add voice later anytime
+
+=== FILES UPDATED ===
+
+Android:
+- BleService.kt (persistent notification + stop action)
+- MainActivity.kt (service control button)
+- activity_main.xml (UI button)
+- AndroidManifest.xml (NEARBY_WIFI_DEVICES permission)
+
+ESP32:
+- wesafe_esp32_firmware.ino (Edge Impulse ready + noise fix)
+- record_sound.ino (noise reduction)
+
+New Files:
+- EDGE_IMPULSE_SETUP.md (detailed guide)
+- QUICK_START.txt (this file)
+
+=== NEXT STEPS ===
+
+1. Train model with your 300 samples
+2. Test button-only mode first
+3. Add voice model when ready
+4. Deploy Google Drive script
+5. Full end-to-end test!
+
+Questions? Check SETUP_GUIDE.md for troubleshooting.

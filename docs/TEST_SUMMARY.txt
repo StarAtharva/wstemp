@@ -1,0 +1,39 @@
+✅ WESAFE SYSTEM - READY TO TEST
+
+EMERGENCY BUTTON:
+→ Connect a button between D2 (GPIO3) and GND
+→ Press button to trigger emergency
+→ D2 is safe to use (not a strapping pin like BOOT button)
+
+WHY D2 (GPIO3) INSTEAD OF BOOT BUTTON:
+- GPIO0 (BOOT) is a strapping pin - controls boot mode
+- Using GPIO0 can interfere with normal operation
+- GPIO3 (D2) is a regular GPIO - safe for buttons
+- D2 is easily accessible on the pin header
+
+WIRING:
+- Connect one side of button to D2 pin
+- Connect other side of button to GND pin
+- Internal pull-up resistor enabled (no external resistor needed)
+- Press button = connects D2 to GND = triggers emergency
+
+SERIAL MONITOR WILL SHOW:
+- "CLIENT CONNECTED" when Android connects
+- "*** EMERGENCY BUTTON PRESSED (D2 / GPIO3) ***" when you press button
+- Big box with "PANIC MODE ACTIVATED"
+- "[CAMERA] Saved rolling photo..." for each photo
+- "[UPLOAD] ✓ Photo uploaded..." when sending to Android
+
+TESTING WITHOUT BUTTON (for now):
+- You can short D2 pin to GND pin with a wire to test
+- Or use BOOT button temporarily (but change to D2 for production)
+
+INSTALL & TEST:
+1. Upload ESP32 firmware (Tools → PSRAM: OPI PSRAM!)
+2. Install app: adb install wesafe/app/build/outputs/apk/debug/app-debug.apk
+3. Open Serial Monitor (115200 baud)
+4. Short D2 to GND (or press external button)
+5. Check serial output and SMS
+
+
+
